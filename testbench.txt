@@ -1,0 +1,83 @@
+```verilog
+`timescale 1ns/1ps
+
+// Testbench for 3-to-8 Decoder
+
+module decoder_3to8_tb;
+
+    reg [2:0] A;
+    reg       EN;
+
+    wire [7:0] Y;
+
+    // Instantiate the decoder
+    decoder_3to8 uut (
+        .A(A),
+        .EN(EN),
+        .Y(Y)
+    );
+
+    initial begin
+
+        $display("EN  A    | Y");
+        $display("-------------");
+
+        // Decoder disabled
+        EN = 1'b0;
+        A  = 3'b000;
+        #10;
+        $display("%b   %b | %b", EN, A, Y);
+
+        // A = 000 -> Y0
+        EN = 1'b1;
+        A  = 3'b000;
+        #10;
+        $display("%b   %b | %b", EN, A, Y);
+
+        // A = 001 -> Y1
+        A = 3'b001;
+        #10;
+        $display("%b   %b | %b", EN, A, Y);
+
+        // A = 010 -> Y2
+        A = 3'b010;
+        #10;
+        $display("%b   %b | %b", EN, A, Y);
+
+        // A = 011 -> Y3
+        A = 3'b011;
+        #10;
+        $display("%b   %b | %b", EN, A, Y);
+
+        // A = 100 -> Y4
+        A = 3'b100;
+        #10;
+        $display("%b   %b | %b", EN, A, Y);
+
+        // A = 101 -> Y5
+        A = 3'b101;
+        #10;
+        $display("%b   %b | %b", EN, A, Y);
+
+        // A = 110 -> Y6
+        A = 3'b110;
+        #10;
+        $display("%b   %b | %b", EN, A, Y);
+
+        // A = 111 -> Y7
+        A = 3'b111;
+        #10;
+        $display("%b   %b | %b", EN, A, Y);
+
+        // Decoder disabled again
+        EN = 1'b0;
+        A  = 3'b111;
+        #10;
+        $display("%b   %b | %b", EN, A, Y);
+
+        $finish;
+
+    end
+
+endmodule
+```
